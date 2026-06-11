@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistem Pemesanan Baju Muslim</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <style>
+    :root {
+      --teal-50: #E1F5EE; --teal-800: #085041; --teal-600: #0F6E56;
+      --amber-50: #FAEEDA; --amber-800: #633806;
+      --coral-50: #FAECE7; --coral-800: #4A1B0C; --coral-600: #993C1D;
+      --blue-50: #E6F1FB; --blue-800: #0C447C; --blue-600: #185FA5;
+      --bg-primary: #ffffff; --bg-secondary: #f5f5f3;
+      --text-primary: #1a1a1a; --text-secondary: #6b6b68;
+      --border: rgba(0,0,0,0.12); --radius-md: 8px; --radius-lg: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: var(--bg-secondary); color: var(--text-primary); padding: 2rem 1.5rem; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+
+    /* Upload */
+    .upload-area { border: 2px dashed var(--teal-600); border-radius: var(--radius-lg); padding: 2rem; text-align: center; background: var(--teal-50); margin-bottom: 1.5rem; cursor: pointer; transition: background 0.2s; }
+    .upload-area:hover, .upload-area.dragover { background: #a8dfc4; }
+    .upload-area i { font-size: 36px; color: var(--teal-600); display: block; margin-bottom: 0.5rem; }
+    .upload-area p { font-size: 14px; color: var(--teal-800); font-weight: 500; margin-bottom: 4px; }
+    .upload-area span { font-size: 12px; color: var(--text-secondary); }
+    .upload-area input[type=file] { display: none; }
+    .file-info { font-size: 12px; color: var(--teal-800); background: var(--teal-50); border: 0.5px solid var(--teal-600); border-radius: var(--radius-md); padding: 6px 12px; display: inline-flex; align-items: center; gap: 6px; margin-top: 0.75rem; }
+
+    /* Main */
+    .main { display: none; }
+    .header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 12px; }
+    .title-block h1 { font-size: 20px; font-weight: 500; margin-bottom: 2px; }
+    .title-block p { font-size: 13px; color: var(--text-secondary); }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    button { font-size: 13px; padding: 6px 13px; border-radius: var(--radius-md); border: 0.5px solid rgba(0,0,0,0.2); background: transparent; color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 5px; transition: background 0.15s; white-space: nowrap; }
+    button:hover { background: var(--bg-secondary); }
+
+    #btn-default.active  { background: var(--bg-secondary); border-color: rgba(0,0,0,0.3); font-weight: 500; }
+    #btn-qty.active      { background: var(--teal-50);  border-color: var(--teal-600);  color: var(--teal-800);  font-weight: 500; }
+    #btn-qty2.active     { background: var(--blue-50);  border-color: var(--blue-600);  color: var(--blue-800);  font-weight: 500; }
+    #btn-harga.active    { background: var(--amber-50); border-color: #854F0B;          color: var(--amber-800); font-weight: 500; }
+    #btn-harga2.active   { background: var(--coral-50); border-color: var(--coral-600); color: var(--coral-800); font-weight: 500; }
+    .btn-reload { border-color: var(--teal-600); color: var(--teal-800); }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+    .stat { background: var(--bg-primary); border-radius: var(--radius-md); padding: 0.75rem 1rem; border: 0.5px solid var(--border); }
+    .stat-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+    .stat-val { font-size: 18px; font-weight: 500; }
+
+    /* Sort label */
+    .sort-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 6px; }
+
+    /* Table */
+    .tbl-wrap { overflow-x: auto; border: 0.5px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-primary); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+    thead th { background: var(--bg-secondary); color: var(--text-secondary); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 12px; text-align: left; border-bottom: 0.5px solid var(--border); white-space: nowrap; }
+    tbody tr { border-bottom: 0.5px solid var(--border); transition: background 0.1s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-secondary); }
+    td { padding: 9px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Rank circles */
+    .rank { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 500; background: var(--bg-secondary); color: var(--text-secondary); }
+    .rank-1 { background: #FFD700; color: #5a4000; }
+    .rank-2 { background: #C0C0C0; color: #3a3a3a; }
+    .rank-3 { background: #CD7F32; color: #3a1f00; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Upload Area -->
+  <div class="upload-area" id="uploadArea"
+       onclick="document.getElementById('fileInput').click()"
+       ondragover="event.preventDefault(); this.classList.add('dragover')"
+       ondragleave="this.classList.remove('dragover')"
+       ondrop="handleDrop(event)">
+    <i class="ti ti-file-upload"></i>
+    <p>Klik atau drag & drop file .txt</p>
+    <span>Format: kode, email, nama, invoice, produk, harga, qty</span>
+    <input type="file" id="fileInput" accept=".txt" onchange="handleFile(this.files[0])"/>
+    <div id="fileInfo"></div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main" id="mainContent">
+    <div class="header">
+      <div class="title-block">
+        <h1>Sistem Pemesanan Baju Muslim</h1>
+        <p id="subTitle">—</p>
+      </div>
+      <div class="header-right">
+        <div class="btn-group">
+          <button id="btn-default" onclick="setView('default')">
+            <i class="ti ti-list"></i> Default
+          </button>
+          <button id="btn-qty" onclick="setView('qty')">
+            <i class="ti ti-arrow-up"></i> Qty Terbanyak
+          </button>
+          <button id="btn-qty2" onclick="setView('qty2')">
+            <i class="ti ti-arrow-down"></i> Qty Tersedikit
+          </button>
+          <button id="btn-harga" onclick="setView('harga')">
+            <i class="ti ti-arrow-up"></i> Harga Tertinggi
+          </button>
+          <button id="btn-harga2" onclick="setView('harga2')">
+            <i class="ti ti-arrow-down"></i> Harga Terendah
+          </button>
+        </div>
+        <button class="btn-reload" onclick="document.getElementById('fileInput').click()">
+          <i class="ti ti-refresh"></i> Ganti File
+        </button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-label">Total Pesanan</div><div class="stat-val" id="stat-total">—</div></div>
+      <div class="stat"><div class="stat-label">Total Qty</div><div class="stat-val" id="stat-qty">—</div></div>
+      <div class="stat"><div class="stat-label">Harga Tertinggi</div><div class="stat-val" id="stat-maxharga">—</div></div>
+      <div class="stat"><div class="stat-label">Harga Terendah</div><div class="stat-val" id="stat-minharga">—</div></div>
+      <div class="stat"><div class="stat-label">Qty Terbanyak</div><div class="stat-val" id="stat-maxqty">—</div></div>
+      <div class="stat"><div class="stat-label">Qty Tersedikit</div><div class="stat-val" id="stat-minqty">—</div></div>
+    </div>
+
+    <div class="sort-label" id="sort-label">
+      <i class="ti ti-info-circle"></i>
+      <span>Menampilkan data asli (belum diurutkan)</span>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th>
+            <th style="width:60px">Kode</th>
+            <th style="width:155px">Nama</th>
+            <th style="width:155px">Email</th>
+            <th style="width:165px">Invoice</th>
+            <th style="width:135px">Produk</th>
+            <th style="width:120px;text-align:right">Harga</th>
+            <th style="width:70px;text-align:right">Qty</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  let DATA = [];
+  let currentView = 'default';
+
+  // ── Parse TXT ───────────────────────────────────────────────
+  function parseTxt(text) {
+    const rows = [];
+    text.split('\n').forEach(line => {
+      line = line.trim();
+      if (!line) return;
+      const cols = line.split(',').map(c => c.trim());
+      if (cols.length < 7) return;
+      const [kode, email, nama, invoice, produk, harga, qty] = cols;
+      const h = parseInt(harga), q = parseInt(qty);
+      if (isNaN(h) || isNaN(q)) return;
+      rows.push({ kode, email, nama, invoice, produk, harga: h, qty: q });
+    });
+    return rows;
+  }
+
+  // ── File handling ───────────────────────────────────────────
+  function handleFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      DATA = parseTxt(e.target.result);
+      if (DATA.length === 0) {
+        alert('Data tidak ditemukan. Pastikan format: kode, email, nama, invoice, produk, harga, qty');
+        return;
+      }
+      document.getElementById('fileInfo').innerHTML =
+        `<div class="file-info"><i class="ti ti-check"></i> ${file.name} — ${DATA.length} baris berhasil dibaca</div>`;
+      document.getElementById('subTitle').textContent =
+        `File: ${file.name} | ${DATA.length} pesanan`;
+      document.getElementById('mainContent').style.display = 'block';
+      updateStats(DATA);
+      setView(currentView);
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function handleDrop(e) {
+    e.preventDefault();
+    document.getElementById('uploadArea').classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file) handleFile(file);
+  }
+
+  // ── Bubble Sort (4 fungsi sesuai Python) ───────────────────
+  function bubbleSortQty(d) {           // qty terbanyak (desc)
+    let a = d.map(x => ({...x})), n = a.length;
+    for (let i = 0; i < n-1; i++)
+      for (let j = 0; j < n-1-i; j++)
+        if (a[j].qty < a[j+1].qty) { let t=a[j]; a[j]=a[j+1]; a[j+1]=t; }
+    return a;
+  }
+  function bubbleSortQty2(d) {          // qty tersedikit (asc)
+    let a = d.map(x => ({...x})), n = a.length;
+    for (let i = 0; i < n-1; i++)
+      for (let j = 0; j < n-1-i; j++)
+        if (a[j].qty > a[j+1].qty) { let t=a[j]; a[j]=a[j+1]; a[j+1]=t; }
+    return a;
+  }
+  function bubbleSortHarga(d) {         // harga tertinggi (desc)
+    let a = d.map(x => ({...x})), n = a.length;
+    for (let i = 0; i < n-1; i++)
+      for (let j = 0; j < n-1-i; j++)
+        if (a[j].harga < a[j+1].harga) { let t=a[j]; a[j]=a[j+1]; a[j+1]=t; }
+    return a;
+  }
+  function bubbleSortHarga2(d) {        // harga terendah (asc)
+    let a = d.map(x => ({...x})), n = a.length;
+    for (let i = 0; i < n-1; i++)
+      for (let j = 0; j < n-1-i; j++)
+        if (a[j].harga > a[j+1].harga) { let t=a[j]; a[j]=a[j+1]; a[j+1]=t; }
+    return a;
+  }
+
+  // ── Stats & Render ──────────────────────────────────────────
+  const fmt = n => 'Rp' + n.toLocaleString('id-ID');
+
+  function updateStats(data) {
+    document.getElementById('stat-total').textContent    = data.length;
+    document.getElementById('stat-qty').textContent      = data.reduce((s,x)=>s+x.qty,0).toLocaleString('id-ID');
+    document.getElementById('stat-maxharga').textContent = fmt(Math.max(...data.map(x=>x.harga)));
+    document.getElementById('stat-minharga').textContent = fmt(Math.min(...data.map(x=>x.harga)));
+    document.getElementById('stat-maxqty').textContent   = Math.max(...data.map(x=>x.qty));
+    document.getElementById('stat-minqty').textContent   = Math.min(...data.map(x=>x.qty));
+  }
+
+function renderTable(data, sorted) {
+    document.getElementById('tbody').innerHTML = data.map((p, i) => {
+      const rankCls = i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':'';
+      return `<tr>
+        <td><span class="rank ${rankCls}">${i+1}</span></td>
+        <td>${p.kode}</td>
+        <td title="${p.nama}">${p.nama}</td>
+        <td title="${p.email}" style="color:var(--text-secondary)">${p.email}</td>
+        <td title="${p.invoice}" style="color:var(--text-secondary);font-size:12px">${p.invoice}</td>
+        <td title="${p.produk}">${p.produk}</td>
+        <td class="num">${fmt(p.harga)}</td>
+        <td class="num">${p.qty}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  // ── View switcher ───────────────────────────────────────────
+  const VIEW_CONFIG = {
+    default: {
+      sort: d => d,
+      icon: 'ti-list',
+      label: 'Menampilkan <strong>data asli</strong> (belum diurutkan)',
+    },
+    qty: {
+      sort: bubbleSortQty,
+      icon: 'ti-arrow-up',
+      label: 'Diurutkan berdasarkan <strong>kuantitas terbanyak</strong> — bubble sort descending',
+    },
+    qty2: {
+      sort: bubbleSortQty2,
+      icon: 'ti-arrow-down',
+      label: 'Diurutkan berdasarkan <strong>kuantitas tersedikit</strong> — bubble sort ascending',
+    },
+    harga: {
+      sort: bubbleSortHarga,
+      icon: 'ti-arrow-up',
+      label: 'Diurutkan berdasarkan <strong>harga tertinggi</strong> — bubble sort descending',
+    },
+    harga2: {
+      sort: bubbleSortHarga2,
+      icon: 'ti-arrow-down',
+      label: 'Diurutkan berdasarkan <strong>harga terendah</strong> — bubble sort ascending',
+    },
+  };
+
+  function setView(v) {
+    currentView = v;
+    Object.keys(VIEW_CONFIG).forEach(id => {
+      const btn = document.getElementById('btn-' + id);
+      if (btn) btn.classList.toggle('active', id === v);
+    });
+    const cfg = VIEW_CONFIG[v];
+    document.getElementById('sort-label').innerHTML =
+      `<i class="ti ${cfg.icon}"></i><span>${cfg.label}</span>`;
+    renderTable(cfg.sort(DATA), v);
+  }
+</script>
+</body>
+</html>

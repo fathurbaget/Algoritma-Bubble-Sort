@@ -1,0 +1,20 @@
+ORD2,sigit15@gmail.com,Sigit Sehat,INV20220906072315ORD2,Gamis Batik,210000,15
+ORD4,sri24@gmail.com,Sri Sayur,INV20220906073917ORD4,Mukena Travel,275000,9
+ORD8,paidi23@gmail.com,Paidi Sehat,INV20220906074527ORD8,Koko Premium,250000,17
+ORD10,slamet32@gmail.com,Slamet Sopir Bis,INV20220906003445ORD10,Jubah Arabian,320000,15
+ORD13,diah09@gmail.com,Diah Retno,INV20220906071909ORD13,Sajadah Turki,100000,25
+ORD15,fatur25@gmail.com,Fatur Rossi,INV20220906072504ORD15,Sarung Wadimor,250000,10
+ORD16,nayla03@gmail.com,Nayla Cvian,INV20220906070313ORD16,Gamis Anak,130000,15
+ORD18,putra64@gmail.com,Putra Rizky,INV2022096072418ORD18,Tasbih Premium,50000,35
+ORD19,galang27@gmail.com,Galang Maliki,INV20220906072705ORD27,Jubah Arabian,320000,5
+ORD20,bagas54@gmail.com,Bagas Anargya,INV20220906072004ORD20,Sajadah Turki,100000,18
+ORD22,risma21@gmail.com,Risma Kheysa,INV20220906072111ORD22,Mukena Travel,275000,6
+ORD23,putri45@gmail.com,Putri Padang,INV20220906074554ORD23,Koko Anak,120000,2
+ORD25,sena02@gmail.com,Sena Ramadhan,INV20220906070230ORD25,Koko Premium,250000,3
+ORD28,niken40@gmail.com,Niken Nur,INV20220906072428ORD28,Gamis Syari,185000,12
+ORD30,sherly26@gmail.com,Sherly Widya,INV20220906072630ORD30,Tasbih Premium,50000,22
+ORD35,nadia90@gmail.com,Nadia Amanda,INV20220906073490ORD35,Gamis Anak,130000,1
+ORD39,xritino@gmail.com,Criatiano Ronaldo,INV20220906065814ORD39,Koko Anak,120000,7
+ORD40,hilman23@gmail.com,Hilman Bos Tambang,INV20220906073431ORD40,Sarung Wadimor,250000,11
+ORD43,jamilah56@gmail.com,Jamilah Buah,INV20220906074202ORD43,Gamis Batik,210000,8
+ORD50,junaidi5@gmail.com,Junaidi Mebel,INV20220906074804ORD50,Gamis Syari,185000,20
